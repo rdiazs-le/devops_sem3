@@ -1,0 +1,29 @@
+timestamp,elapsed_seconds,phase,up,cmd_total,status_total,received_hz,linear_mps,angular_radps,battery_percent,last_command_age_seconds,invalid_total,errors_total,callback_p95_seconds,ROS2ExporterDown,InvalidRobotCommands,RobotCommunicationLost,RobotBatteryLow,HighCommandFrequency
+2026-12-31T00:56:36.145+01:00,0.003,antes de parar el exportador,1.0,884.0,88.0,9.964361044439595,0.3,0.1,91.2000000000005,1.5666205883026123,1.0,1.0,9.605166051660516e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:36.401+01:00,0.256,exportador detenido,1.0,884.0,88.0,9.964361044439595,0.3,0.1,91.2000000000005,1.8206205368041992,1.0,1.0,9.605166051660516e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:37.413+01:00,1.268,exportador detenido,1.0,884.0,88.0,9.964361044439595,0.3,0.1,91.2000000000005,2.831620693206787,1.0,1.0,9.605166051660516e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:38.418+01:00,2.273,exportador detenido,1.0,884.0,88.0,9.964361044439597,0.3,0.1,91.2000000000005,3.839620590209961,1.0,1.0,9.605166051660516e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:39.431+01:00,3.286,exportador detenido,1.0,884.0,88.0,9.964361044439595,0.3,0.1,91.2000000000005,4.843620538711548,1.0,1.0,9.605166051660516e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:40.439+01:00,4.294,exportador detenido,0.0,,,9.419994297376793,,,,,,,9.615853658536583e-05,inactive,inactive,inactive,inactive,inactive
+2026-12-31T00:56:41.455+01:00,5.31,exportador detenido,0.0,,,9.250928527122475,,,,,,,9.615853658536587e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:42.472+01:00,6.327,exportador detenido,0.0,,,9.0820288332633,,,,,,,9.615853658536584e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:43.476+01:00,7.331,exportador detenido,0.0,,,8.915454208936112,,,,,,,9.615853658536586e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:44.481+01:00,8.336,exportador detenido,0.0,,,8.748547431818636,,,,,,,9.615853658536586e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:45.484+01:00,9.339,exportador detenido,0.0,,,8.5928313885638,,,,,,,9.585393258426965e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:46.490+01:00,10.345,exportador detenido,0.0,,,8.4260436161685,,,,,,,9.585393258426967e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:47.495+01:00,11.35,exportador detenido,0.0,,,8.258923265961842,,,,,,,9.585393258426966e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:48.500+01:00,12.355,exportador detenido,0.0,,,8.091802915755185,,,,,,,9.585393258426967e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:49.517+01:00,13.372,exportador detenido,0.0,,,7.922354520869031,,,,,,,9.585393258426966e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:50.531+01:00,14.386,exportador detenido,0.0,,,7.737132941470737,,,,,,,9.596446700507614e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:51.542+01:00,15.397,exportador detenido,0.0,,,7.568561989327997,,,,,,,9.596446700507614e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:52.577+01:00,16.432,exportador detenido,0.0,,,7.4016502001000495,,,,,,,9.596446700507615e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:53.593+01:00,17.448,exportador detenido,0.0,,,7.228931340670336,,,,,,,9.596446700507614e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:54.616+01:00,18.471,exportador detenido,0.0,,,7.060194472236117,,,,,,,9.596446700507614e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:55.649+01:00,19.504,exportador detenido,0.0,,,6.902350750025168,,,,,,,9.610144927536231e-05,pending,inactive,inactive,inactive,inactive
+2026-12-31T00:56:56.668+01:00,20.523,exportador detenido,0.0,,,6.729688711665455,,,,,,,9.610144927536231e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:56:56.676+01:00,20.531,exportador restaurado,0.0,,,6.727528358923708,,,,,,,9.610144927536232e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:56:57.681+01:00,21.536,exportador restaurado,0.0,,,6.560516473888566,,,,,,,9.610144927536232e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:56:58.685+01:00,22.54,exportador restaurado,0.0,,,6.39367076983356,,,,,,,9.610144927536232e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:56:59.690+01:00,23.545,exportador restaurado,1.0,23.0,2.0,5.836363636363636,0.3,0.1,88.70000000000064,0.11542606353759766,0.0,0.0,9.589622641509435e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:57:00.756+01:00,24.611,exportador restaurado,1.0,23.0,2.0,5.836363636363636,0.3,0.1,88.70000000000064,1.1794259548187256,0.0,0.0,9.589622641509435e-05,firing,inactive,inactive,inactive,inactive
+2026-12-31T00:57:01.812+01:00,25.667,exportador restaurado,1.0,23.0,2.0,5.836363636363636,0.3,0.1,88.70000000000064,2.2364258766174316,0.0,0.0,9.589622641509435e-05,inactive,inactive,inactive,inactive,inactive

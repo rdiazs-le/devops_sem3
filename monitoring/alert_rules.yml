@@ -1,0 +1,51 @@
+groups:
+  - name: ros2_robot
+    rules:
+      - alert: ROS2ExporterDown
+        expr: up{job="ros2_robot"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: El exportador ROS 2 no responde
+          description: Prometheus lleva al menos 15 s sin poder recoger métricas de {{ $labels.instance }}.
+
+      - alert: InvalidRobotCommands
+        expr: increase(ros2_invalid_commands_total{job="ros2_robot"}[1m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: Se recibieron comandos inválidos
+          description: El contador de comandos inválidos de {{ $labels.instance }} aumentó durante el último minuto.
+
+      # El timestamp y la batería son NaN hasta que hay una primera medición.
+      - alert: RobotCommunicationLost
+        expr: >-
+          (time() - ros2_last_message_timestamp_seconds{job="ros2_robot"} > 5)
+          and on (job, instance) (up{job="ros2_robot"} == 1)
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: El monitor dejó de recibir comandos
+          description: Han pasado {{ printf "%.1f" $value }} s desde el último comando recibido por {{ $labels.instance }}.
+
+      - alert: RobotBatteryLow
+        expr: >-
+          (ros2_robot_battery_percent{job="ros2_robot"} < 20)
+          and on (job, instance) (up{job="ros2_robot"} == 1)
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: Batería del robot por debajo del 20 %
+          description: La batería que publica {{ $labels.instance }} es del {{ printf "%.1f" $value }} %.
+
+      - alert: HighCommandFrequency
+        expr: rate(ros2_messages_total{job="ros2_robot",topic="/cmd_vel"}[1m]) > 30
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: Frecuencia de comandos superior a 30 Hz
+          description: El monitor {{ $labels.instance }} recibió {{ printf "%.1f" $value }} comandos por segundo de media durante el último minuto.

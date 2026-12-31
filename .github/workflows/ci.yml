@@ -1,0 +1,78 @@
+name: Pruebas de ROS 2 y Prometheus
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ros-tests:
+    name: Pruebas de ROS 2 Jazzy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar los repositorios de ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ros-jazzy-ros-base python3-colcon-common-extensions \
+            python3-pytest python3-prometheus-client
+
+      - name: Compilar el paquete
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --packages-select ros2_observability
+
+      - name: Ejecutar las pruebas de regresión
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test --packages-select ros2_observability --return-code-on-test-failure
+
+      - name: Mostrar el resultado de las pruebas
+        if: always()
+        run: colcon test-result --verbose
+
+      - name: Guardar el informe de las pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-ros2-jazzy
+          path: |
+            build/ros2_observability/pytest.xml
+            log/latest_test/ros2_observability/stdout_stderr.log
+
+  prometheus-config:
+    name: Configuración de Prometheus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: monitoring
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Verificar la configuración y las reglas
+        run: |
+          docker compose run --rm --no-deps -T --entrypoint /bin/promtool \
+            prometheus check config /etc/prometheus/prometheus.yml
+          docker compose run --rm --no-deps -T --entrypoint /bin/promtool \
+            prometheus check rules /etc/prometheus/alert_rules.yml
